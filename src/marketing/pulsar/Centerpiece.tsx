@@ -94,21 +94,19 @@ export const ICONS = {
   code: "M8 7l-5 5 5 5M16 7l5 5-5 5",
   flow: "M5 6h4v4H5zM15 14h4v4h-4zM9 8h3a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2",
   logic: "M4 7h7M4 12h7M4 17h16M15 5l4 4-4 4",
-  mic: "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
-  bug: "M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM4 13h4M16 13h4M5 7l3 2M19 7l-3 2M6 19l2.5-2M18 19l-2.5-2",
-  home: "M3 11l9-7 9 7M5 10v10h14V10",
-  moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
-  sun: "M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 20a6.5 6.5 0 0 0-2.5-5.1",
 };
 
 export { Icon };
 
-// What the post asked for, and what was read in the CV for each line.
+// What the post asks for, and what in Bar's background answers it.
 const ROWS = [
-  { need: "ידע ב-AI", read: "סוכני AI עם כלים, שרתי MCP ופלאגינים ל-Claude Code", src: "GitHub" },
-  { need: "שיווק ומכירות", read: "עצמאי מול לקוחות: שיחת היכרות, הדגמה עובדת, מסירה", src: "קורות חיים" },
-  { need: "פיתוחים בהמשך", read: "Full-stack ו-DevOps ב-Joomsy, Stripe מקצה לקצה", src: "קורות חיים" },
-  { need: "מהנדס, אוהב מתמטיקה", read: "תואר ראשון במדעי המחשב, Afeka", src: "קורות חיים" },
+  { need: "ידע ב-AI", read: "בונה סוכני AI ושרתי MCP, גם ללקוחות", src: "GitHub" },
+  { need: "שיווק ומכירות", read: "עובד ישירות מול לקוחות: פגישת היכרות, הדגמה ומסירה", src: "קורות חיים" },
+  { need: "פיתוח בהמשך", read: "מפתח Full-stack ו-DevOps ב-Joomsy", src: "קורות חיים" },
+  { need: "רקע הנדסי", read: "תואר ראשון במדעי המחשב, Afeka", src: "קורות חיים" },
 ];
 
 export function DemoWindow({ askHref }: { askHref: string }) {
@@ -138,7 +136,7 @@ export function DemoWindow({ askHref }: { askHref: string }) {
       <div className="bfp-window">
         <div className="bfp-titlebar">
           <span className="bfp-title">בר משה · מול הפוסט</span>
-          <span className="bfp-chip">נתונים אמיתיים · קורות חיים</span>
+          <span className="bfp-chip">נתונים אמיתיים</span>
           <span className="bfp-dots" aria-hidden="true">
             <i />
             <i />
@@ -178,11 +176,11 @@ export function DemoWindow({ askHref }: { askHref: string }) {
               </li>
               <li>
                 <Icon d={ICONS.chat} size={14} />
-                AI ופיתוח
+                ניסיון ב-AI
               </li>
               <li>
                 <Icon d={ICONS.chat} size={14} />
-                לקוחות ומכירות
+                עבודה מול לקוחות
               </li>
             </ul>
             <p className="bfp-side-head bfp-side-head-end">מקורות</p>
@@ -204,7 +202,7 @@ export function DemoWindow({ askHref }: { askHref: string }) {
 
           <div className="bfp-chat">
             <p className="bfp-q bfp-seq" style={{ "--d": "0ms" } as React.CSSProperties}>
-              מה בר מביא ל-Pulsar, למכירות עכשיו ולפיתוח בהמשך?
+              במה בר יכול לעזור ל-Pulsar, במכירות עכשיו ובפיתוח בהמשך?
             </p>
             <ul className="bfp-steps">
               <li className="bfp-seq" style={{ "--d": "700ms" } as React.CSSProperties}>
@@ -213,20 +211,19 @@ export function DemoWindow({ askHref }: { askHref: string }) {
               </li>
               <li className="bfp-seq" style={{ "--d": "1300ms" } as React.CSSProperties}>
                 <Icon d={ICONS.check} size={14} />
-                השווה לפוסט של שמעון בקבוצה
+                השווה לדרישות בפוסט
               </li>
             </ul>
             <p className="bfp-answer bfp-seq" style={{ "--d": "2000ms" } as React.CSSProperties}>
-              בר בונה מערכות <span className="bfp-ltr">AI</span> ועובד ישירות מול לקוחות.{" "}
-              <mark>לכל שורה בפוסט יש מקור.</mark>
+              בר בונה מערכות <span className="bfp-ltr">AI</span> <mark>ועובד ישירות מול לקוחות</mark>.
             </p>
             <div className="bfp-table bfp-seq" style={{ "--d": "2500ms" } as React.CSSProperties}>
               <div className="bfp-tr bfp-th" aria-hidden="true">
-                <span>בפוסט</span>
-                <span>מה נקרא</span>
+                <span>דרישה</span>
+                <span>מה יש לבר</span>
                 <span>מקור</span>
               </div>
-              <ul className="bfp-rows" aria-label="מה ביקש הפוסט, ומה נקרא בקורות החיים">
+              <ul className="bfp-rows" aria-label="הדרישות בפוסט, ומה יש לבר מול כל אחת">
                 {ROWS.map((r, i) => (
                   <li
                     key={r.need}
@@ -257,12 +254,12 @@ export function DemoWindow({ askHref }: { askHref: string }) {
         </span>
         <span>
           <b className="bfp-ltr">Stripe</b>
-          <small>תשלומים מקצה לקצה, Joomsy</small>
+          <small>תשלומים מקצה לקצה ב-Joomsy</small>
         </span>
       </div>
       <div className="bfp-float bfp-float-b" aria-hidden="true">
         <b className="bfp-ltr">Temporal</b>
-        <small>פרויקט שלי ב-Code Exchange</small>
+        <small>מופיע ב-Code Exchange</small>
       </div>
     </div>
   );

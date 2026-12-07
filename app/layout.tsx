@@ -50,11 +50,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f7f4ec",
+  colorScheme: "light",
 };
-
-// Picks the saved theme before first paint, so a dark-mode visitor never sees a
-// light frame (the same reason Pulsar's own head script exists).
-const THEME_BOOT = `try{var t=localStorage.getItem("bfp.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -63,12 +60,8 @@ export default function RootLayout({
     <html
       lang="he"
       dir="rtl"
-      suppressHydrationWarning
       className={`${serifHe.variable} ${latin.variable} ${sansHe.variable} ${mono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
-      </head>
       <body>
         {/* Visit beacon: reports one hit per session to the bar-for-companies
             gallery. data-bar-for-id is re-slugged by new-bar-for.mjs. */}

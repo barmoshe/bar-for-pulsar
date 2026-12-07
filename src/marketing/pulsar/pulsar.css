@@ -29,6 +29,7 @@
   --paper-chip: #f3efe5;
   --paper-bubble: #f1ede4;
   --paper-accent: #b83b18;
+  --paper-warn: #b83b18;
   --paper-track: #efeadf;
   --paper-shadow: 0 1px 0 #e2ddcf, 0 24px 60px -34px rgb(60 40 20 / 0.28);
 
@@ -64,9 +65,8 @@
   --pulsar-accent: var(--accent);
 }
 
-/* Dark: green-black, mint accent, the drawings as cream paper. Chosen by the
-   toggle, or by the device when the visitor never chose. */
-:root[data-theme="dark"],
+/* Pulsar's dark set (green-black, the drawings as cream paper), used only for
+   the dark band. The page itself stays light (Bar, 07/12). */
 .tone-dark {
   color-scheme: dark;
   --bg: #0f1513;
@@ -87,6 +87,7 @@
   --paper-chip: #e7ece6;
   --paper-bubble: #e8e4d9;
   --paper-accent: #2b7054;
+  --paper-warn: #9e4925;
   --paper-track: #e4e1d7;
   --paper-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.7);
   --glow: rgb(182 227 204 / 0.16);
@@ -95,43 +96,9 @@
   --smoke-b: rgb(244 242 236 / 0.04);
   --grid-dot: rgb(244 242 236 / 0.12);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0f1513;
-    --surface: #16201c;
-    --ink: #f4f2ec;
-    --ink-2: #c9cfcc;
-    --muted: #9aa3a0;
-    --line: #26302c;
-    --line-strong: #3a4642;
-    --accent: #b6e3cc;
-    --accent-ink: #0f1513;
-    --paper: #f7f5ef;
-    --paper-2: #efece4;
-    --paper-ink: #16201c;
-    --paper-muted: #5a6560;
-    --paper-line: #dad6cb;
-    --paper-chip: #e7ece6;
-    --paper-bubble: #e8e4d9;
-    --paper-accent: #2b7054;
-    --paper-track: #e4e1d7;
-    --paper-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.7);
-    --glow: rgb(182 227 204 / 0.16);
-    --wave: rgb(244 242 236 / 0.22);
-    --smoke-a: rgb(182 227 204 / 0.08);
-    --smoke-b: rgb(244 242 236 / 0.04);
-    --grid-dot: rgb(244 242 236 / 0.12);
-  }
-}
 /* On the light page the dark band keeps the page's coral, lightened. */
-:root:not([data-theme="dark"]) .tone-dark {
+:root .tone-dark {
   --accent: #f19a78;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tone-dark {
-    --accent: #b6e3cc;
-  }
 }
 
 html,
@@ -250,16 +217,6 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-.bfp-icon-btn {
-  display: grid;
-  place-items: center;
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
 }
 
 /* ---- Buttons ---- */
@@ -665,7 +622,7 @@ body {
   align-items: flex-start;
   gap: 0.1rem;
   inset-inline-end: -3rem;
-  inset-block-end: 6.5rem;
+  inset-block-start: 23%;
 }
 .bfp-float-b b {
   color: var(--paper-accent);
@@ -935,15 +892,9 @@ body {
   display: grid;
   gap: 0.55rem;
 }
-.bfp-flow-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-}
 .bfp-flow-row {
   display: grid;
-  grid-template-columns: 8.5rem 1fr auto;
+  grid-template-columns: 6.5rem 1fr auto;
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-code);
@@ -964,46 +915,69 @@ body {
   color: var(--ok);
 }
 
-.bfp-beat {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  background-image: radial-gradient(circle, var(--paper-line) 1px, transparent 1.4px);
-  background-size: 14px 14px;
-}
-.bfp-beat span {
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  background: var(--paper-chip);
-  font-weight: 500;
-}
-.bfp-beat span.is-hit {
-  background: color-mix(in srgb, var(--paper-accent) 12%, var(--paper));
-  color: var(--paper-accent);
-}
-
-.bfp-mark-card {
+/* The clinic agent: a prepared change waiting for a yes */
+.bfp-agent,
+.bfp-digest {
   display: grid;
   gap: 0.6rem;
 }
-.bfp-mark-card b {
-  margin-inline-end: 0.4rem;
-  padding: 0.05rem 0.55rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper-accent) 12%, var(--paper));
-  color: var(--paper-accent);
-  font-size: var(--fs-label);
-}
-.bfp-chips {
+.bfp-agent-head {
   display: flex;
-  gap: 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
 }
-.bfp-chips span {
-  padding: 0.05rem 0.6rem;
+.bfp-agent-line {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-bubble);
+}
+.bfp-agent-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bfp-agent-ok,
+.bfp-agent-no {
+  padding: 0.2rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.bfp-agent-ok {
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+.bfp-agent-no {
   border: 1px solid var(--paper-line);
-  border-radius: 999px;
+  color: var(--paper-muted);
+}
+.bfp-agent-actions small {
+  margin-inline-start: auto;
   font-size: var(--fs-label);
   color: var(--paper-muted);
+}
+
+/* The morning digest: what arrived, and what came empty */
+.bfp-digest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--paper-line);
+}
+.bfp-digest-row.is-warn {
+  color: var(--paper-warn);
+}
+.bfp-warn {
+  flex: none;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper-warn) 12%, var(--paper));
+  color: var(--paper-warn);
+  font-size: var(--fs-label);
+  font-weight: 600;
 }
 
 .bfp-calc {
